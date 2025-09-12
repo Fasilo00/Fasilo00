@@ -55,11 +55,11 @@
     <h2>Some experiences I've had</h2>
     <ul>
         <li><p>My first try of coding by myself was on May 23, 2023, at 9:30 PM.</p></li>
-        <li>My first crush's name was Kalkidan, but I only loved her and she didn't feel the same.</li>
+        <li>My first crush's name 🙏 but I only loved her and she didn't feel the same.</li>
         <ul>
-            <li>Kalkidan was my first crush, and my heart was locked for 5 years.</li>
+            <li>🙏 was my first crush, and my heart was locked for 5 years.</li>
             <li>But in university, I felt the same way for only one girl.</li>
-            <li>Her name is Meron, and I still have those feelings.</li>
+            <li>Her name is M, and I still have those feelings.</li>
         </ul>
         <li>Another thing is that I am not good at making friends.</li>
     </ul>
