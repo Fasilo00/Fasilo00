@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_dimensions.dart';
+import '../../../../shared/widgets/section_header.dart';
+import '../../../../shared/data/mock_data.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -9,134 +14,186 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('StudyRise', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: Row(
+          children: [
+            const CircleAvatar(radius: 16, child: Icon(Icons.person, size: 20)),
+            const SizedBox(width: AppDimensions.spacing12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Good Morning, Student', style: theme.textTheme.bodyMedium),
+                Text('Ready to learn?', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              ],
+            ),
+          ],
+        ),
         actions: [
-          IconButton(icon: const Icon(Icons.notifications_outlined), onPressed: () {}),
+          IconButton(
+            icon: const Badge(
+              label: Text('3'),
+              child: Icon(Icons.notifications_outlined),
+            ),
+            onPressed: () {},
+          ),
+          const SizedBox(width: AppDimensions.spacing8),
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(AppDimensions.spacing16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Welcome Section
-            Text('Welcome back, Student!', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 4),
-            Text('Ready to learn something new today?', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[600])),
-            const SizedBox(height: 24),
-
-            // Progress / Continue Learning
-            Text('Continue Learning', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 12),
-            Card(
-              elevation: 2,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              child: ListTile(
-                contentPadding: const EdgeInsets.all(16),
-                leading: Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(8)),
-                  child: Icon(Icons.calculate, color: theme.colorScheme.primary),
+            // Search Bar
+            GestureDetector(
+              onTap: () => context.go('/search'),
+              child: Container(
+                padding: const EdgeInsets.all(AppDimensions.spacing16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(AppDimensions.radius12),
+                  border: Border.all(color: Colors.grey[200]!),
                 ),
-                title: const Text('Mathematics I - Chapter 3'),
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: const Row(
                   children: [
-                    const SizedBox(height: 8),
-                    LinearProgressIndicator(value: 0.6, backgroundColor: Colors.grey[200]),
-                    const SizedBox(height: 4),
-                    const Text('60% Completed', style: TextStyle(fontSize: 12)),
+                    Icon(Icons.search, color: AppColors.textHint),
+                    SizedBox(width: AppDimensions.spacing12),
+                    Text('Search courses, books, notes...', style: TextStyle(color: AppColors.textHint)),
                   ],
                 ),
-                trailing: IconButton(icon: const Icon(Icons.play_circle_fill, size: 36), onPressed: () {}, color: theme.colorScheme.primary),
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppDimensions.spacing24),
 
-            // Quick Access / Categories
-            Text('Categories', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _buildCategoryItem(context, Icons.book, 'Textbooks'),
-                _buildCategoryItem(context, Icons.note, 'Notes'),
-                _buildCategoryItem(context, Icons.assignment, 'Assignments'),
-                _buildCategoryItem(context, Icons.video_library, 'Videos'),
-              ],
+            // Continue Learning
+            const SectionHeader(title: 'Continue Learning'),
+            const SizedBox(height: AppDimensions.spacing12),
+            Card(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppDimensions.radius16),
+                onTap: () {},
+                child: Padding(
+                  padding: const EdgeInsets.all(AppDimensions.spacing16),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 60,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(AppDimensions.radius8),
+                        ),
+                        child: const Icon(Icons.memory, color: AppColors.primary, size: 32),
+                      ),
+                      const SizedBox(width: AppDimensions.spacing16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Digital Logic Design', style: TextStyle(fontWeight: FontWeight.bold)),
+                            const SizedBox(height: AppDimensions.spacing4),
+                            Text('Boolean Algebra', style: theme.textTheme.bodySmall),
+                            const SizedBox(height: AppDimensions.spacing8),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(4),
+                                    child: const LinearProgressIndicator(value: 0.72, minHeight: 6),
+                                  ),
+                                ),
+                                const SizedBox(width: AppDimensions.spacing8),
+                                Text('72%', style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold)),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppDimensions.spacing24),
 
             // Recommended Courses
-            Text('Recommended Courses', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 12),
+            SectionHeader(
+              title: 'Recommended Courses',
+              actionText: 'See all',
+              onActionTap: () => context.go('/courses'),
+            ),
+            const SizedBox(height: AppDimensions.spacing12),
             SizedBox(
               height: 180,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
-                itemCount: 3,
+                itemCount: MockData.courses.length,
                 itemBuilder: (context, index) {
-                  return _buildCourseCard(context, index);
+                  final course = MockData.courses[index];
+                  return Container(
+                    width: 160,
+                    margin: const EdgeInsets.only(right: AppDimensions.spacing16),
+                    child: Card(
+                      child: InkWell(
+                        onTap: () {},
+                        borderRadius: BorderRadius.circular(AppDimensions.radius16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              height: 80,
+                              decoration: BoxDecoration(
+                                color: AppColors.primary.withOpacity(0.1),
+                                borderRadius: const BorderRadius.vertical(top: Radius.circular(AppDimensions.radius16)),
+                              ),
+                              child: const Center(child: Icon(Icons.book, size: 40, color: AppColors.primary)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(AppDimensions.spacing12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(course['title'], style: const TextStyle(fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                  const SizedBox(height: AppDimensions.spacing4),
+                                  Text('${course['resourcesCount']} Resources', style: theme.textTheme.bodySmall),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
                 },
               ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
+            const SizedBox(height: AppDimensions.spacing24),
 
-  Widget _buildCategoryItem(BuildContext context, IconData icon, String label) {
-    final theme = Theme.of(context);
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.secondaryContainer,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, color: theme.colorScheme.secondary),
-        ),
-        const SizedBox(height: 8),
-        Text(label, style: theme.textTheme.bodySmall),
-      ],
-    );
-  }
-
-  Widget _buildCourseCard(BuildContext context, int index) {
-    final titles = ['Digital Logic', 'Physics II', 'Programming'];
-    final subtitles = ['Engineering', 'Science', 'Computer Science'];
-    final theme = Theme.of(context);
-
-    return Container(
-      width: 150,
-      margin: const EdgeInsets.only(right: 16),
-      child: Card(
-        elevation: 1,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              height: 80,
-              decoration: BoxDecoration(
-                color: Colors.blueGrey[100],
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-              ),
-              child: const Center(child: Icon(Icons.class_, size: 40, color: Colors.blueGrey)),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(titles[index], style: const TextStyle(fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  const SizedBox(height: 4),
-                  Text(subtitles[index], style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey[600])),
-                ],
-              ),
+            // Recent Resources
+            const SectionHeader(title: 'Recent Resources'),
+            const SizedBox(height: AppDimensions.spacing12),
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: MockData.recentResources.length,
+              separatorBuilder: (context, index) => const SizedBox(height: AppDimensions.spacing8),
+              itemBuilder: (context, index) {
+                final resource = MockData.recentResources[index];
+                return Card(
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: AppColors.secondary.withOpacity(0.1),
+                      child: Icon(
+                        resource['icon'] == 'video' ? Icons.play_circle : Icons.description,
+                        color: AppColors.secondary,
+                      ),
+                    ),
+                    title: Text(resource['title'], style: const TextStyle(fontWeight: FontWeight.bold)),
+                    subtitle: Text('${resource['course']} • ${resource['time']}'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {},
+                  ),
+                );
+              },
             ),
           ],
         ),
