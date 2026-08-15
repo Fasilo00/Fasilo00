@@ -43,3 +43,6 @@ app.*.map.json
 # https://issuetracker.google.com/issues/112563300
 .cxx/
 build/
+
+# Web build
+build/

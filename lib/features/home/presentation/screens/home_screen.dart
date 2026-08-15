@@ -2,201 +2,297 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
-import '../../../../shared/widgets/section_header.dart';
 import '../../../../shared/data/mock_data.dart';
+import '../../../../shared/widgets/section_header.dart';
+import '../../../courses/presentation/screens/course_details_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          children: [
-            const CircleAvatar(radius: 16, child: Icon(Icons.person, size: 20)),
-            const SizedBox(width: AppDimensions.spacing12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Good Morning, Student', style: theme.textTheme.bodyMedium),
-                Text('Ready to learn?', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-              ],
-            ),
-          ],
-        ),
+        title: const Text('StudyRise'),
         actions: [
           IconButton(
-            icon: const Badge(
-              label: Text('3'),
-              child: Icon(Icons.notifications_outlined),
-            ),
+            icon: const Icon(Icons.notifications_none),
             onPressed: () {},
           ),
-          const SizedBox(width: AppDimensions.spacing8),
+          const SizedBox(width: AppDimensions.paddingS),
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppDimensions.spacing16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Search Bar
-            GestureDetector(
-              onTap: () => context.go('/search'),
-              child: Container(
-                padding: const EdgeInsets.all(AppDimensions.spacing16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppDimensions.radius12),
-                  border: Border.all(color: Colors.grey[200]!),
-                ),
-                child: const Row(
+            _buildWelcomeSection(context),
+            const SizedBox(height: AppDimensions.paddingL),
+            _buildContinueLearningSection(context),
+            const SizedBox(height: AppDimensions.paddingL),
+            _buildRecommendedCourses(context),
+            const SizedBox(height: AppDimensions.paddingXL),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWelcomeSection(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppDimensions.paddingM),
+      decoration: const BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(AppDimensions.radiusL),
+          bottomRight: Radius.circular(AppDimensions.radiusL),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: 24,
+                backgroundColor: Colors.white,
+                child: Icon(Icons.person, color: AppColors.primary),
+              ),
+              const SizedBox(width: AppDimensions.paddingM),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Welcome back,',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Colors.white70,
+                    ),
+                  ),
+                  Text(
+                    MockData.users[0]['name'],
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: AppDimensions.paddingL),
+          Container(
+            padding: const EdgeInsets.all(AppDimensions.paddingM),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.search, color: AppColors.textHint),
-                    SizedBox(width: AppDimensions.spacing12),
-                    Text('Search courses, books, notes...', style: TextStyle(color: AppColors.textHint)),
+                    Text(
+                      'Study Points',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Colors.white70,
+                      ),
+                    ),
+                    Text(
+                      '${MockData.users[0]['points']}',
+                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ],
                 ),
-              ),
-            ),
-            const SizedBox(height: AppDimensions.spacing24),
-
-            // Continue Learning
-            const SectionHeader(title: 'Continue Learning'),
-            const SizedBox(height: AppDimensions.spacing12),
-            Card(
-              child: InkWell(
-                borderRadius: BorderRadius.circular(AppDimensions.radius16),
-                onTap: () {},
-                child: Padding(
-                  padding: const EdgeInsets.all(AppDimensions.spacing16),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 60,
-                        height: 60,
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(AppDimensions.radius8),
-                        ),
-                        child: const Icon(Icons.memory, color: AppColors.primary, size: 32),
-                      ),
-                      const SizedBox(width: AppDimensions.spacing16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Digital Logic Design', style: TextStyle(fontWeight: FontWeight.bold)),
-                            const SizedBox(height: AppDimensions.spacing4),
-                            Text('Boolean Algebra', style: theme.textTheme.bodySmall),
-                            const SizedBox(height: AppDimensions.spacing8),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(4),
-                                    child: const LinearProgressIndicator(value: 0.72, minHeight: 6),
-                                  ),
-                                ),
-                                const SizedBox(width: AppDimensions.spacing8),
-                                Text('72%', style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold)),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                ElevatedButton(
+                  onPressed: () {
+                    context.go('/reward');
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: AppColors.primary,
                   ),
+                  child: const Text('View Rewards'),
                 ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContinueLearningSection(BuildContext context) {
+    // Just mock using the first course
+    final course = MockData.courses[0];
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppDimensions.paddingM),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionHeader(
+            title: 'Continue Learning',
+            onSeeAllPressed: () {
+              context.go('/courses');
+            },
+          ),
+          const SizedBox(height: AppDimensions.paddingM),
+          Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(AppDimensions.paddingM),
+              child: Row(
+                children: [
+                  Container(
+                    width: 80,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryLight,
+                      borderRadius: BorderRadius.circular(AppDimensions.radiusS),
+                    ),
+                    child: const Icon(
+                      Icons.book,
+                      size: 40,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(width: AppDimensions.paddingM),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          course['title'],
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          course['category'],
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        LinearProgressIndicator(
+                          value: 0.65, // Mock progress
+                          backgroundColor: AppColors.primaryLight,
+                          color: AppColors.primary,
+                          minHeight: 6,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '65% completed',
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: AppDimensions.spacing24),
+          ),
+        ],
+      ),
+    );
+  }
 
-            // Recommended Courses
-            SectionHeader(
-              title: 'Recommended Courses',
-              actionText: 'See all',
-              onActionTap: () => context.go('/courses'),
-            ),
-            const SizedBox(height: AppDimensions.spacing12),
-            SizedBox(
-              height: 180,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: MockData.courses.length,
-                itemBuilder: (context, index) {
-                  final course = MockData.courses[index];
-                  return Container(
-                    width: 160,
-                    margin: const EdgeInsets.only(right: AppDimensions.spacing16),
+  Widget _buildRecommendedCourses(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppDimensions.paddingM),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionHeader(
+            title: 'Recommended Courses',
+            onSeeAllPressed: () {
+              context.go('/courses');
+            },
+          ),
+          const SizedBox(height: AppDimensions.paddingM),
+          SizedBox(
+            height: 180,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: MockData.courses.length,
+              itemBuilder: (context, index) {
+                final course = MockData.courses[index];
+                return GestureDetector(
+                  onTap: () {
+                    // Navigate to detail screen outside of shell route
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => CourseDetailsScreen(course: course),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    width: 240,
+                    margin: const EdgeInsets.only(right: AppDimensions.paddingM),
                     child: Card(
-                      child: InkWell(
-                        onTap: () {},
-                        borderRadius: BorderRadius.circular(AppDimensions.radius16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppDimensions.paddingM),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              height: 80,
-                              decoration: BoxDecoration(
-                                color: AppColors.primary.withOpacity(0.1),
-                                borderRadius: const BorderRadius.vertical(top: Radius.circular(AppDimensions.radius16)),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
                               ),
-                              child: const Center(child: Icon(Icons.book, size: 40, color: AppColors.primary)),
+                              decoration: BoxDecoration(
+                                color: AppColors.secondary.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                course['category'],
+                                style: const TextStyle(
+                                  color: AppColors.secondary,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(AppDimensions.spacing12),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(course['title'], style: const TextStyle(fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
-                                  const SizedBox(height: AppDimensions.spacing4),
-                                  Text('${course['resourcesCount']} Resources', style: theme.textTheme.bodySmall),
-                                ],
+                            const Spacer(),
+                            Text(
+                              course['title'],
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${course['resources']?.length ?? 0} resources',
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: AppDimensions.spacing24),
-
-            // Recent Resources
-            const SectionHeader(title: 'Recent Resources'),
-            const SizedBox(height: AppDimensions.spacing12),
-            ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: MockData.recentResources.length,
-              separatorBuilder: (context, index) => const SizedBox(height: AppDimensions.spacing8),
-              itemBuilder: (context, index) {
-                final resource = MockData.recentResources[index];
-                return Card(
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: AppColors.secondary.withOpacity(0.1),
-                      child: Icon(
-                        resource['icon'] == 'video' ? Icons.play_circle : Icons.description,
-                        color: AppColors.secondary,
-                      ),
-                    ),
-                    title: Text(resource['title'], style: const TextStyle(fontWeight: FontWeight.bold)),
-                    subtitle: Text('${resource['course']} • ${resource['time']}'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () {},
                   ),
                 );
               },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

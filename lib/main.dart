@@ -1,17 +1,9 @@
-import "core/theme/app_theme.dart";
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/theme/app_theme.dart';
 import 'core/routing/app_router.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  // Firebase.initializeApp() will be called here once properly configured
-  // For now, we will just run the app
-  runApp(
-    const ProviderScope(
-      child: StudyRiseApp(),
-    ),
-  );
+void main() {
+  runApp(const StudyRiseApp());
 }
 
 class StudyRiseApp extends StatelessWidget {
@@ -22,7 +14,8 @@ class StudyRiseApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'StudyRise',
       theme: AppTheme.lightTheme,
-      routerConfig: appRouter,
+      routerConfig: AppRouter.router,
+      debugShowCheckedModeBanner: false,
     );
   }
 }

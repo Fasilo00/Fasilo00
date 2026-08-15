@@ -1,163 +1,228 @@
-import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
-import '../../../../shared/widgets/section_header.dart';
 import '../../../../shared/data/mock_data.dart';
+import '../../../../shared/widgets/primary_button.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final user = MockData.users[0];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Profile'),
         actions: [
-          IconButton(icon: const Icon(Icons.settings), onPressed: () {}),
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () {
+              // Navigate to settings in future
+            },
+          ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppDimensions.spacing16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Profile Card
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(AppDimensions.spacing24),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(AppDimensions.radius16),
-                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)],
-              ),
-              child: Column(
-                children: [
-                  Stack(
-                    alignment: Alignment.bottomRight,
-                    children: [
-                      const CircleAvatar(radius: 40, backgroundColor: AppColors.primaryLight, child: Icon(Icons.person, size: 40, color: Colors.white)),
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-                        child: const Icon(Icons.camera_alt, size: 16, color: Colors.white),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppDimensions.spacing16),
-                  Text('Fasil Fikadu', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
-                  const SizedBox(height: AppDimensions.spacing4),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    decoration: BoxDecoration(color: AppColors.secondary.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
-                    child: const Text('Student', style: TextStyle(color: AppColors.secondary, fontWeight: FontWeight.bold, fontSize: 12)),
-                  ),
-                  const SizedBox(height: AppDimensions.spacing16),
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.school, size: 16, color: AppColors.textSecondary),
-                      SizedBox(width: 8),
-                      Text('Jimma University', style: TextStyle(color: AppColors.textSecondary)),
-                    ],
-                  ),
-                  const SizedBox(height: AppDimensions.spacing8),
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.computer, size: 16, color: AppColors.textSecondary),
-                      SizedBox(width: 8),
-                      Text('Electrical & Computer Eng.', style: TextStyle(color: AppColors.textSecondary)),
-                    ],
-                  ),
-                  const SizedBox(height: AppDimensions.spacing24),
-                  OutlinedButton(
-                    onPressed: () => context.push('/profile/edit'),
-                    child: const Text('Edit Profile'),
-                  ),
-                ],
+            const SizedBox(height: AppDimensions.paddingL),
+            _buildProfileHeader(context, user),
+            const SizedBox(height: AppDimensions.paddingL),
+            _buildStatsSection(context, user),
+            const SizedBox(height: AppDimensions.paddingXL),
+            _buildMenuItems(context),
+            const SizedBox(height: AppDimensions.paddingXL),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppDimensions.paddingL),
+              child: PrimaryButton(
+                text: 'Log Out',
+                onPressed: () {
+                  _showLogoutDialog(context);
+                },
+                backgroundColor: AppColors.error,
               ),
             ),
-            const SizedBox(height: AppDimensions.spacing32),
-
-            // Statistics
-            const SectionHeader(title: 'Statistics'),
-            const SizedBox(height: AppDimensions.spacing12),
-            Row(
-              children: [
-                Expanded(child: _buildStatCard(context, '12', 'Courses\nEnrolled', Icons.book)),
-                const SizedBox(width: AppDimensions.spacing16),
-                Expanded(child: _buildStatCard(context, '78%', 'Overall\nProgress', Icons.trending_up)),
-              ],
-            ),
-            const SizedBox(height: AppDimensions.spacing16),
-            Row(
-              children: [
-                Expanded(child: _buildStatCard(context, '14', 'Achievements\nUnlocked', Icons.emoji_events)),
-                const SizedBox(width: AppDimensions.spacing16),
-                Expanded(child: _buildStatCard(context, '48', 'Hours\nLearned', Icons.schedule)),
-              ],
-            ),
-            const SizedBox(height: AppDimensions.spacing32),
-
-            // Account Settings
-            const SectionHeader(title: 'Account'),
-            const SizedBox(height: AppDimensions.spacing12),
-            Card(
-              child: Column(
-                children: [
-                  _buildListTile(context, Icons.person_outline, 'Personal Information', '/profile/personal-info'),
-                  const Divider(height: 1),
-                  _buildListTile(context, Icons.security, 'Security', '/profile/security'),
-                  const Divider(height: 1),
-                  _buildListTile(context, Icons.notifications_none, 'Notifications', '/profile/notifications'),
-                  const Divider(height: 1),
-                  _buildListTile(context, Icons.help_outline, 'Help & Support', '/profile/help'),
-                  const Divider(height: 1),
-                  _buildListTile(context, Icons.info_outline, 'About StudyRise', '/profile/about'),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.logout, color: AppColors.error),
-                    title: const Text('Sign Out', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.bold)),
-                    onTap: () {},
-                  ),
-                ],
-              ),
-            ),
+            const SizedBox(height: AppDimensions.paddingL),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildStatCard(BuildContext context, String value, String label, IconData icon) {
-    return Container(
-      padding: const EdgeInsets.all(AppDimensions.spacing16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(AppDimensions.radius12),
-        border: Border.all(color: Colors.grey[200]!),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildProfileHeader(BuildContext context, Map<String, dynamic> user) {
+    return Column(
+      children: [
+        Stack(
+          alignment: Alignment.bottomRight,
+          children: [
+            const CircleAvatar(
+              radius: 50,
+              backgroundColor: AppColors.primaryLight,
+              child: Icon(
+                Icons.person,
+                size: 60,
+                color: AppColors.primary,
+              ),
+            ),
+            Container(
+              decoration: const BoxDecoration(
+                color: AppColors.primary,
+                shape: BoxShape.circle,
+              ),
+              child: IconButton(
+                icon: const Icon(Icons.edit, color: Colors.white, size: 20),
+                onPressed: () {},
+                constraints: const BoxConstraints(
+                  minWidth: 36,
+                  minHeight: 36,
+                ),
+                padding: EdgeInsets.zero,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppDimensions.paddingM),
+        Text(
+          user['name'],
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Text(
+          user['email'],
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${user['academicLevel']} at ${user['institution']}',
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: AppColors.primary,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStatsSection(BuildContext context, Map<String, dynamic> user) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppDimensions.paddingL),
+      child: Row(
         children: [
-          Icon(icon, color: AppColors.primary, size: 24),
-          const SizedBox(height: AppDimensions.spacing12),
-          Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 4),
-          Text(label, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+          Expanded(
+            child: _buildStatCard(
+              context,
+              'Points',
+              user['points'].toString(),
+              Icons.stars_rounded,
+              AppColors.warning,
+            ),
+          ),
+          const SizedBox(width: AppDimensions.paddingM),
+          Expanded(
+            child: _buildStatCard(
+              context,
+              'Courses',
+              '4',
+              Icons.menu_book_rounded,
+              AppColors.primary,
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildListTile(BuildContext context, IconData icon, String title, String route) {
+  Widget _buildStatCard(BuildContext context, String label, String value, IconData icon, Color color) {
+    return Container(
+      padding: const EdgeInsets.all(AppDimensions.paddingM),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, color: color, size: 32),
+          const SizedBox(height: AppDimensions.paddingS),
+          Text(
+            value,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMenuItems(BuildContext context) {
+    return Column(
+      children: [
+        _buildMenuItem(context, Icons.person_outline, 'Personal Information', () {}),
+        _buildMenuItem(context, Icons.history, 'Learning History', () {}),
+        _buildMenuItem(context, Icons.bookmark_border, 'Saved Resources', () {}),
+        const Divider(height: 32),
+        _buildMenuItem(context, Icons.help_outline, 'Help & Support', () {}),
+        _buildMenuItem(context, Icons.info_outline, 'About StudyRise', () {}),
+      ],
+    );
+  }
+
+  Widget _buildMenuItem(BuildContext context, IconData icon, String title, VoidCallback onTap) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.textSecondary),
-      title: Text(title),
-      trailing: const Icon(Icons.chevron_right, size: 20),
-      onTap: () => context.push(route),
+      leading: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(icon, color: AppColors.textPrimary),
+      ),
+      title: Text(
+        title,
+        style: const TextStyle(fontWeight: FontWeight.w500),
+      ),
+      trailing: const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+      onTap: onTap,
+    );
+  }
+
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Log Out'),
+        content: const Text('Are you sure you want to log out?'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              context.go('/login');
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.error,
+            ),
+            child: const Text('Log Out'),
+          ),
+        ],
+      ),
     );
   }
 }

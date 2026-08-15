@@ -1,151 +1,268 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimensions.dart';
+import '../../../../shared/data/mock_data.dart';
 
 class RewardScreen extends StatelessWidget {
   const RewardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Rewards')),
+      appBar: AppBar(
+        title: const Text('Rewards & Progress'),
+      ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppDimensions.spacing16),
+        padding: const EdgeInsets.all(AppDimensions.paddingM),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Level & Points Card
-            Container(
-              padding: const EdgeInsets.all(AppDimensions.spacing24),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.primary, AppColors.primaryLight],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(AppDimensions.radius16),
-              ),
-              child: Column(
-                children: [
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('⭐ 850 Points', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
-                          SizedBox(height: 4),
-                          Text('Level 5', style: TextStyle(color: Colors.white70, fontSize: 16)),
-                        ],
-                      ),
-                      Icon(Icons.military_tech, size: 64, color: Colors.amber),
-                    ],
-                  ),
-                  const SizedBox(height: AppDimensions.spacing16),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: const LinearProgressIndicator(value: 0.78, minHeight: 8, backgroundColor: Colors.white24, color: Colors.amber),
-                  ),
-                  const SizedBox(height: AppDimensions.spacing8),
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('Level 5', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                      Text('78% to Level 6', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                    ],
-                  )
-                ],
+            _buildPointsCard(context),
+            const SizedBox(height: AppDimensions.paddingL),
+
+            Text(
+              'Achievements',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: AppDimensions.spacing24),
+            const SizedBox(height: AppDimensions.paddingM),
+            _buildAchievementsList(),
 
-            // Streak Card
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(AppDimensions.spacing16),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(color: Colors.orange.withOpacity(0.1), shape: BoxShape.circle),
-                      child: const Icon(Icons.local_fire_department, color: Colors.orange, size: 32),
-                    ),
-                    const SizedBox(width: AppDimensions.spacing16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('7 Day Streak', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                          const SizedBox(height: 4),
-                          const Text('Study tomorrow to keep it going!', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+            const SizedBox(height: AppDimensions.paddingL),
+            Text(
+              'Recent Progress',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: AppDimensions.spacing32),
-
-            // Achievements
-            Text('Achievements', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-            const SizedBox(height: AppDimensions.spacing12),
-            _buildAchievement(context, 'Dedicated Learner', 'Study for 7 consecutive days.', '+100', Icons.workspace_premium, Colors.amber, 1.0),
-            _buildAchievement(context, 'Course Explorer', 'Enroll in 5 courses.', '+150', Icons.explore, Colors.blue, 0.6),
-            _buildAchievement(context, 'Note Taker', 'Save 20 resources.', '+80', Icons.edit_document, Colors.green, 0.4),
-            _buildAchievement(context, 'Rising Star', 'Earn 500 points.', '+200', Icons.star, Colors.deepPurple, 1.0),
+            const SizedBox(height: AppDimensions.paddingM),
+            _buildProgressList(),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildAchievement(BuildContext context, String title, String desc, String points, IconData icon, Color color, double progress) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: AppDimensions.spacing12),
-      child: Padding(
-        padding: const EdgeInsets.all(AppDimensions.spacing16),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 24,
-              backgroundColor: color.withOpacity(0.1),
-              child: Icon(icon, color: color),
-            ),
-            const SizedBox(width: AppDimensions.spacing16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-                      Text(points, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(desc, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
-                          child: LinearProgressIndicator(value: progress, color: color, backgroundColor: Colors.grey[200]),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text('${(progress * 100).toInt()}%', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ],
+  Widget _buildPointsCard(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppDimensions.paddingL),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [AppColors.primary, AppColors.secondary],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusL),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.3),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          const Icon(
+            Icons.stars_rounded,
+            size: 64,
+            color: Colors.white,
+          ),
+          const SizedBox(height: AppDimensions.paddingS),
+          Text(
+            '1,250',
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Text(
+            'Total Study Points',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: Colors.white.withOpacity(0.9),
+            ),
+          ),
+        ],
       ),
     );
+  }
+
+  Widget _buildAchievementsList() {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: AppDimensions.paddingM,
+        mainAxisSpacing: AppDimensions.paddingM,
+        childAspectRatio: 0.85,
+      ),
+      itemCount: MockData.rewards.length,
+      itemBuilder: (context, index) {
+        final reward = MockData.rewards[index];
+        final bool isEarned = index < 2; // Mock logic for earned status
+
+        return GestureDetector(
+          onTap: () {
+            _showAchievementDetails(context, reward, isEarned);
+          },
+          child: Container(
+            padding: const EdgeInsets.all(AppDimensions.paddingM),
+            decoration: BoxDecoration(
+              color: isEarned ? AppColors.surface : Colors.grey[200],
+              borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+              border: isEarned ? Border.all(color: AppColors.primaryLight, width: 2) : null,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  _getIconForReward(reward['badge']),
+                  size: 48,
+                  color: isEarned ? AppColors.primary : Colors.grey,
+                ),
+                const SizedBox(height: AppDimensions.paddingS),
+                Text(
+                  reward['title'],
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: isEarned ? AppColors.textPrimary : Colors.grey,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${reward['pointsRequired']} pts',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: isEarned ? AppColors.primary : Colors.grey,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showAchievementDetails(BuildContext context, Map<String, dynamic> reward, bool isEarned) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppDimensions.radiusL)),
+      ),
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.all(AppDimensions.paddingL),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                _getIconForReward(reward['badge']),
+                size: 80,
+                color: isEarned ? AppColors.primary : Colors.grey,
+              ),
+              const SizedBox(height: AppDimensions.paddingM),
+              Text(
+                reward['title'],
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: AppDimensions.paddingS),
+              Text(
+                isEarned ? 'Achievement Unlocked!' : 'Locked Achievement',
+                style: TextStyle(
+                  color: isEarned ? AppColors.success : Colors.grey,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: AppDimensions.paddingM),
+              Text(
+                reward['description'],
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              const SizedBox(height: AppDimensions.paddingL),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.pop(context),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: AppDimensions.paddingM),
+                    backgroundColor: AppColors.primary,
+                  ),
+                  child: const Text('Close'),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildProgressList() {
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: MockData.userProgress.length,
+      itemBuilder: (context, index) {
+        final progress = MockData.userProgress[index];
+        final course = MockData.courses.firstWhere((c) => c['id'] == progress['courseId']);
+        final progressValue = progress['progress'] as double;
+
+        return Card(
+          margin: const EdgeInsets.only(bottom: AppDimensions.paddingM),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(AppDimensions.paddingM),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      course['title'],
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      '${(progressValue * 100).toInt()}%',
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppDimensions.paddingS),
+                LinearProgressIndicator(
+                  value: progressValue,
+                  backgroundColor: AppColors.primaryLight,
+                  color: AppColors.primary,
+                  minHeight: 8,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  IconData _getIconForReward(String badge) {
+    switch (badge) {
+      case 'starter_badge': return Icons.rocket_launch;
+      case 'learner_badge': return Icons.menu_book;
+      case 'scholar_badge': return Icons.school;
+      case 'master_badge': return Icons.emoji_events;
+      default: return Icons.star;
+    }
   }
 }
